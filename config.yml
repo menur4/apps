@@ -1,0 +1,16 @@
+# Dépôt F-Droid « Mes applis » (apps.menur4.fr). Les mots de passe viennent des variables d'environnement
+# (secrets GitHub), jamais de ce fichier.
+repo_url: https://apps.menur4.fr/repo
+repo_name: Mes applis
+repo_description: >-
+  Applications Android maison, partagées avec quelques amis.
+repo_icon: icon.png
+archive_older: 3
+repo_keyalias: apps
+keystore: keystore.p12
+keystorepass:
+  env: FDROID_KEYSTORE_PASSWORD
+keypass:
+  env: FDROID_KEYSTORE_PASSWORD
+keydname: CN=Mes applis, O=menur4, C=FR
+make_current_version_link: false

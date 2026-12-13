@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mes applis</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #E3E1DB; --card: rgba(17,17,17,.05); --ink: #111; --muted: #5f5d58; --line: rgba(17,17,17,.12);
+    --accent: #6D28D9; --button: #111; --button-ink: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #09090A; --card: rgba(244,244,245,.06); --ink: #F4F4F5; --muted: #a1a1aa; --line: rgba(244,244,245,.12);
+      --accent: #B589FF; --button: #F4F4F5; --button-ink: #09090A; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  header img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { margin: 0; font-size: 34px; font-weight: 300; letter-spacing: -.5px; }
+  h1 b { font-weight: 800; }
+  h2 { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 32px 6px 10px; }
+  .card { background: var(--card); border-radius: 26px; padding: 22px; }
+  .setup { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: center; }
+  .setup ol { margin: 0; padding-left: 20px; }
+  .setup li { margin: 6px 0; }
+  .qr { background: #fff; border-radius: 18px; padding: 10px; width: 200px; height: 200px; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .btn { display: inline-block; background: var(--button); color: var(--button-ink); text-decoration: none; font-weight: 600;
+         padding: 11px 20px; border-radius: 999px; margin: 12px 8px 0 0; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .fpr { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); word-break: break-all; margin-top: 14px; }
+  .app { display: grid; grid-template-columns: 72px 1fr; gap: 18px; margin-bottom: 14px; }
+  .app > img { width: 72px; height: 72px; border-radius: 18px; }
+  .app h3 { margin: 0; font-size: 22px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .summary { margin: 6px 0 0; }
+  .shots { display: flex; gap: 10px; overflow-x: auto; padding: 14px 0 4px; scroll-snap-type: x mandatory; }
+  .shots img { height: 320px; border-radius: 14px; scroll-snap-align: start; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  .desc ul { padding-left: 20px; }
+  .changes { white-space: pre-line; color: var(--muted); font-size: 14px; }
+  .empty { color: var(--muted); }
+  @media (max-width: 640px) {
+    .setup { grid-template-columns: 1fr; }
+    .qr { display: none; }
+    .shots img { height: 260px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Mes <b>applis</b></h1>
+  </header>
+
+  <h2>Installer et recevoir les mises à jour</h2>
+  <section class="card setup">
+    <div>
+      <ol>
+        <li>Installez <b>Droid-ify</b> ou <b>F-Droid</b> sur votre téléphone Android.</li>
+        <li>Ajoutez ce dépôt : touchez « Ajouter le dépôt » depuis le téléphone.</li>
+        <li>Pour un autre téléphone : scannez le QR code avec son <b>appareil photo</b>, ou envoyez-lui le lien d’invitation. Une page s’ouvre et guide l’installation, sans mot de passe à saisir.</li>
+        <li>Le lien et le QR code contiennent votre accès (<b data-account>personnel</b>) : ne les donnez qu’à vos proches.</li>
+        <li>Installez les applis : les mises à jour arrivent ensuite toutes seules.</li>
+      </ol>
+      <a class="btn" href="@ADD_URL@" data-add-url="@ADD_URL@">Ajouter le dépôt</a>
+      <a class="btn ghost" href="#" data-invite id="invite">Lien d’invitation</a>
+      <a class="btn ghost" href="https://github.com/Droid-ify/client/releases/latest" rel="noopener">Droid-ify</a>
+      <a class="btn ghost" href="https://f-droid.org/F-Droid.apk" rel="noopener">F-Droid</a>
+      <div class="fpr">Adresse : @REPO_URL@<br>Empreinte : @FINGERPRINT@</div>
+    </div>
+    <div class="qr"><img src="add-repo.svg" alt="QR code d'ajout du dépôt"></div>
+  </section>
+
+  <h2>Applications</h2>
+  <section id="apps"><p class="empty">Chargement…</p></section>
+</main>
+<script>
+// Partage du lien d'invitation (feuille de partage Android, sinon copie).
+document.getElementById("invite").addEventListener("click", async (e) => {
+  const url = e.currentTarget.href;
+  if (url.endsWith("#")) return;
+  e.preventDefault();
+  if (navigator.share) { try { await navigator.share({ title: "Mes applis", text: "Invitation à installer mes applis :", url }); return; } catch (_) { return; } }
+  try { await navigator.clipboard.writeText(url); e.currentTarget.textContent = "Lien copié"; } catch (_) { location.href = url; }
+});
+(async () => {
+  const box = document.getElementById("apps");
+  const pick = (m) => m ? (m["fr-FR"] ?? m["fr"] ?? m["en-US"] ?? Object.values(m)[0]) : undefined;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const mb = (n) => (n / 1048576).toFixed(1).replace(".", ",") + " Mo";
+  const day = (t) => new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  try {
+    const index = await (await fetch("repo/index-v2.json", { cache: "no-store" })).json();
+    // Les nouveautés d'un dépôt de binaires ne figurent que dans l'index v1.
+    const v1 = await fetch("repo/index-v1.json", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ apps: [] }));
+    const news = Object.fromEntries((v1.apps || []).map((a) => [a.packageName, pick(Object.fromEntries(
+      Object.entries(a.localized || {}).filter(([, x]) => x.whatsNew).map(([k, x]) => [k, x.whatsNew])))]));
+    const apps = Object.entries(index.packages || {});
+    if (!apps.length) { box.innerHTML = '<p class="empty">Aucune application pour l’instant.</p>'; return; }
+    box.innerHTML = apps.map(([id, p]) => {
+      const m = p.metadata || {};
+      const v = Object.values(p.versions || {}).sort((a, b) => b.manifest.versionCode - a.manifest.versionCode)[0];
+      const icon = pick(m.icon)?.name;
+      const shots = pick(m.screenshots?.phone) || [];
+      const changes = pick(v?.whatsNew) || news[id];
+      return `<article class="card" style="margin-bottom:14px">
+        <div class="app">
+          ${icon ? `<img src="repo${esc(icon)}" alt="">` : "<div></div>"}
+          <div>
+            <h3>${esc(pick(m.name) || id)}</h3>
+            <div class="meta">Version ${esc(v?.manifest.versionName)} · ${v ? day(v.added) : ""} · ${v ? mb(v.file.size) : ""}</div>
+            <p class="summary">${esc(pick(m.summary))}</p>
+            ${v ? `<a class="btn ghost" href="repo${esc(v.file.name)}">Télécharger l’APK</a>` : ""}
+          </div>
+        </div>
+        ${shots.length ? `<div class="shots">${shots.map((s) => `<img loading="lazy" src="repo${esc(s.name)}" alt="">`).join("")}</div>` : ""}
+        ${changes ? `<details open><summary>Nouveautés</summary><p class="changes">${esc(changes)}</p></details>` : ""}
+        ${pick(m.description) ? `<details><summary>Description</summary><div class="desc">${pick(m.description)}</div></details>` : ""}
+      </article>`;
+    }).join("");
+  } catch (e) {
+    box.innerHTML = '<p class="empty">Impossible de lire l’index du dépôt.</p>';
+  }
+})();
+</script>
+</body>
+</html>

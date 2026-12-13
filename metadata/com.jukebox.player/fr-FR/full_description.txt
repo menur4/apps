@@ -1,0 +1,32 @@
+OwnTone Android Companion lit sur le téléphone la musique de votre NAS, servie par un serveur OwnTone. Application indépendante, non affiliée au projet OwnTone.
+
+<b>Bibliothèque</b>
+<ul>
+<li>Toute la bibliothèque en pochettes, dans un défilement vertical en relief ; touchez la pochette centrale pour la sortir de la pile.</li>
+<li>Albums tels qu'organisés sur le NAS (un dossier = un album, singles et EP compris) ou d'après les tags, affichés par album ou par artiste.</li>
+<li>Barre alphabétique latérale à vague, avec les albums de la lettre sous le doigt ; masquage automatique au choix. Ou, si vous préférez, l'éventail de lettres sous le pouce.</li>
+<li>Recherche vocale : « mets Racine carrée de Stromae », « l'album de Tété », « Air en aléatoire »…</li>
+<li>Pochettes gardées sur le téléphone ; celles qui manquent sont reprises dans le dossier de l'album sur le NAS. Tags mal encodés réparés d'après le chemin des fichiers.</li>
+</ul>
+
+<b>Lecture</b>
+<ul>
+<li>Lecteur circulaire (pochette ronde ou en fleur) avec anneau de progression ; touchez le titre pour revenir à l'album.</li>
+<li>Paroles synchronisées, d'un glissement vers le haut : fichier .lrc du NAS, sinon LRCLIB, NetEase, Genius ou Letras, puis dépôt sur le NAS.</li>
+<li>Égaliseur 5 bandes avec préréglages, renforcement des basses et spatialisation.</li>
+<li>Commandes sur l'écran verrouillé, dans les notifications et Android Auto.</li>
+</ul>
+
+<b>Hors connexion</b>
+<ul>
+<li>Albums téléchargés sur le téléphone (en Wi-Fi uniquement si vous le souhaitez).</li>
+<li>Les morceaux récemment écoutés restent disponibles sans réseau.</li>
+</ul>
+
+<b>Découvertes et statistiques</b>
+<ul>
+<li>Suggestions dans votre collection et, en ligne, albums d'artistes proches (ListenBrainz, MusicBrainz), à écouter sur Spotify.</li>
+<li>Temps d'écoute, artistes, albums et morceaux préférés, et récap de l'année en diapositives.</li>
+</ul>
+
+Nécessite un serveur OwnTone ; l'accès au NAS (SMB) est facultatif. Accès distant possible via Cloudflare Access.

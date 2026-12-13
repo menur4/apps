@@ -1,0 +1,11 @@
+# Produits par build.sh / fdroid update — jamais versionnés.
+keystore.p12
+*.p12
+repo/
+archive/
+tmp/
+out/
+/icon.png
+config.yml.bak
+changelogs/
+.wrangler/

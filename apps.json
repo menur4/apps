@@ -1,0 +1,12 @@
+{
+  "_doc": "Applis publiées dans le dépôt F-Droid « Mes applis ». Pour en ajouter une : une entrée ici + un fichier metadata/<id>.yml (voir README.md).",
+  "apps": [
+    {
+      "id": "com.jukebox.player",
+      "repo": "menur4/JukeboxAndroidPlayer",
+      "release_body_contains": "depuis `main`",
+      "keep": 3,
+      "whatsnew_path": "fdroid/whatsnew-fr.txt"
+    }
+  ]
+}

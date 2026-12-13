@@ -1,0 +1,77 @@
+name: Publish F-Droid repository
+
+# Republie le dépôt « Mes applis » (https://apps.menur4.fr) avec les dernières versions de chaque appli.
+# Déclenché :
+#  - par une appli qui vient de publier une release (repository_dispatch, type « app-published ») ;
+#  - à la main (workflow_dispatch) ;
+#  - quand la configuration ou le site change sur main.
+#
+# Secrets requis : FDROID_KEYSTORE_BASE64, FDROID_KEYSTORE_PASSWORD (clé du dépôt, la même qu'avant),
+# CLOUDFLARE_API_TOKEN, APPS_READ_TOKEN (jeton GitHub en lecture sur les releases des dépôts listés dans apps.json).
+
+on:
+  repository_dispatch:
+    types: [app-published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps.json
+      - config.yml
+      - build.sh
+      - scripts/**
+      - metadata/**
+      - site/**
+      - .github/workflows/publish.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdroid-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+      FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 398422660405ce5f0c2e8a4dc2c9dcd1
+      GH_TOKEN: ${{ secrets.APPS_READ_TOKEN }}
+    steps:
+      - name: Check secrets
+        run: |
+          missing=""
+          [ -n "$FDROID_KEYSTORE_BASE64" ] || missing="$missing FDROID_KEYSTORE_BASE64"
+          [ -n "$FDROID_KEYSTORE_PASSWORD" ] || missing="$missing FDROID_KEYSTORE_PASSWORD"
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$GH_TOKEN" ] || missing="$missing APPS_READ_TOKEN"
+          if [ -n "$missing" ]; then
+            echo "::error::Secrets absents :$missing"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install fdroidserver
+        run: pip install --quiet fdroidserver qrcode
+
+      - name: Collect the latest APKs
+        run: ./scripts/collect.sh
+
+      - name: Build the signed repository
+        run: ./build.sh
+
+      - name: Publish to Cloudflare Pages
+        working-directory: site
+        run: npx --yes wrangler@4 pages deploy ../out --project-name menur4-apps --branch main --commit-dirty=true
